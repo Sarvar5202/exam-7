@@ -46,7 +46,6 @@ export function Footer() {
       <div className="container-main" style={{ padding: '3rem 1.5rem 2rem' }}>
         <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 1fr 1.4fr', gap: '2.5rem' }}>
 
-          {/* Col 1 – About */}
           <div>
             <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none', marginBottom: '0.75rem' }}>
               <img src="/assets/icons/logo-icon.svg" alt="Foodzy" width={36} />
@@ -70,7 +69,6 @@ export function Footer() {
             ))}
           </div>
 
-          {/* Col 2 – Company */}
           <div>
             <p style={headingStyle}>Company</p>
             <nav style={{ display: 'flex', flexDirection: 'column' }}>
@@ -80,7 +78,6 @@ export function Footer() {
             </nav>
           </div>
 
-          {/* Col 3 – Category */}
           <div>
             <p style={headingStyle}>Category</p>
             <nav style={{ display: 'flex', flexDirection: 'column' }}>
@@ -90,7 +87,6 @@ export function Footer() {
             </nav>
           </div>
 
-          {/* Col 4 – Newsletter */}
           <div>
             <p style={headingStyle}>Subscribe Our Newsletter</p>
             <form onSubmit={handleSubscribe} style={{ display: 'flex', border: '1px solid var(--color-border)',

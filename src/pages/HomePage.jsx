@@ -58,7 +58,6 @@ export default function HomePage() {
   return (
     <div className="fade-in-up">
 
-      {/* HERO */}
       <section style={{ background: 'var(--color-bg-soft)', padding: '3rem 0', position: 'relative', overflow: 'hidden', minHeight: '320px' }}>
         <div className="container-main" style={{ display: 'flex', alignItems: 'center', gap: '2rem', position: 'relative' }}>
           <div style={{ flex: 1, maxWidth: '520px' }}>
@@ -109,7 +108,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3 BANNERS */}
       <section style={{ padding: '2.5rem 0' }}>
         <div className="container-main" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.25rem' }}>
           {HOME_BANNERS.map(({ img, title, bg }) => (
@@ -131,7 +129,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* POPULAR PRODUCTS */}
       <section style={{ padding: '1rem 0 2.5rem' }}>
         <div className="container-main">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between',
@@ -165,7 +162,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* DAILY BEST SELLS */}
       <section style={{ padding: '2rem 0', background: 'var(--color-bg-soft)' }}>
         <div className="container-main">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
@@ -236,7 +232,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* DEALS OF THE DAY */}
       <section style={{ padding: '2.5rem 0' }}>
         <div className="container-main">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
@@ -288,7 +283,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* TOP SELLING / TRENDING etc. */}
       <section style={{ padding: '2rem 0', background: 'var(--color-bg-soft)' }}>
         <div className="container-main">
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '2rem' }}>
@@ -325,7 +319,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* NEWSLETTER */}
       <section style={{ padding: '2.5rem 0' }}>
         <div className="container-main">
           <div style={{ background: 'var(--newsletter-bg)', borderRadius: 'var(--radius-xl)',
@@ -363,7 +356,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* FEATURES */}
       <section style={{ padding: '1.5rem 0', borderTop: '1px solid var(--color-border)' }}>
         <div className="container-main">
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '1rem' }}>

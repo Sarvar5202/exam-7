@@ -1,6 +1,5 @@
-// =====================================================
-// BLOG PAGE — список статей с сайдбаром
-// =====================================================
+
+
 import { useSearchParams, Link } from 'react-router-dom'
 import { useBlogPosts, useRecentPosts } from '@/hooks/useCategories'
 import { PageBanner } from '@/components/ui/PageBanner'
@@ -32,7 +31,6 @@ export default function BlogPage() {
       <div className="container-main" style={{ padding: '2rem 1.5rem' }}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 280px', gap: '2rem', alignItems: 'flex-start' }}>
 
-          {/* ---- Основной контент ---- */}
           <div>
             {isLoading && <PageLoader />}
             {isError && <ErrorMessage message={error?.message} />}
@@ -43,7 +41,7 @@ export default function BlogPage() {
                 paddingBottom: '2.5rem',
                 borderBottom: '1px solid var(--color-border)',
               }}>
-                {/* Изображение */}
+                
                 {post.image_url && (
                   <Link to={`/blog/${post.slug}`}>
                     <img src={post.image_url} alt={post.title}
@@ -52,7 +50,6 @@ export default function BlogPage() {
                   </Link>
                 )}
 
-                {/* Мета */}
                 <p style={{ fontSize: '0.78rem', color: 'var(--color-primary)', fontWeight: 600, marginBottom: '0.5rem' }}>
                   By {post.author}
                   <span style={{ color: 'var(--color-text-muted)', fontWeight: 400, marginLeft: '8px' }}>
@@ -63,7 +60,6 @@ export default function BlogPage() {
                   </span>
                 </p>
 
-                {/* Заголовок */}
                 <Link to={`/blog/${post.slug}`} style={{ textDecoration: 'none' }}>
                   <h2 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--color-text)',
                     marginBottom: '0.75rem', lineHeight: 1.4 }}
@@ -72,12 +68,10 @@ export default function BlogPage() {
                   </h2>
                 </Link>
 
-                {/* Контент */}
                 <p style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)', lineHeight: 1.7, marginBottom: '0.75rem' }}>
                   {truncate(post.excerpt ?? post.content, 280)}
                 </p>
 
-                {/* Тэги и социальные иконки */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
                   <div style={{ display: 'flex', gap: '6px' }}>
                     {post.tags?.slice(0, 3).map((tag) => (
@@ -103,16 +97,14 @@ export default function BlogPage() {
               </article>
             ))}
 
-            {/* Пагинация */}
             <Pagination
               totalPages={data?.total_pages ?? 1}
               currentPage={currentPage}
             />
           </div>
 
-          {/* ---- САЙДБАР ---- */}
           <aside style={{ position: 'sticky', top: '1.5rem' }}>
-            {/* Поиск */}
+            
             <div style={{ marginBottom: '1.5rem' }}>
               <div style={{ display: 'flex', border: '1px solid var(--color-border)',
                 borderRadius: 'var(--radius-sm)', overflow: 'hidden' }}>
@@ -128,7 +120,6 @@ export default function BlogPage() {
               </div>
             </div>
 
-            {/* Категории */}
             <div style={{ marginBottom: '1.5rem', border: '1px solid var(--color-border)',
               borderRadius: 'var(--radius-md)', padding: '1.25rem' }}>
               <h4 style={{ fontWeight: 700, marginBottom: '0.875rem', fontSize: '0.95rem' }}>Category</h4>
@@ -143,7 +134,6 @@ export default function BlogPage() {
               ))}
             </div>
 
-            {/* Recent Posts */}
             <div style={{ marginBottom: '1.5rem', border: '1px solid var(--color-border)',
               borderRadius: 'var(--radius-md)', padding: '1.25rem' }}>
               <h4 style={{ fontWeight: 700, marginBottom: '0.875rem', fontSize: '0.95rem' }}>Recent Post</h4>
@@ -168,7 +158,6 @@ export default function BlogPage() {
               ))}
             </div>
 
-            {/* Latest Gallery */}
             <div style={{ marginBottom: '1.5rem', border: '1px solid var(--color-border)',
               borderRadius: 'var(--radius-md)', padding: '1.25rem' }}>
               <h4 style={{ fontWeight: 700, marginBottom: '0.875rem', fontSize: '0.95rem' }}>Latest Gallery</h4>
@@ -188,7 +177,6 @@ export default function BlogPage() {
               </div>
             </div>
 
-            {/* Popular Tags */}
             <div style={{ border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', padding: '1.25rem' }}>
               <h4 style={{ fontWeight: 700, marginBottom: '0.875rem', fontSize: '0.95rem' }}>Popular Tags</h4>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>

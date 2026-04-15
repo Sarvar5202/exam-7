@@ -1,6 +1,5 @@
-// =====================================================
-// BLOG DETAIL PAGE — один пост блога с сайдбаром
-// =====================================================
+
+
 import { useParams, Link } from 'react-router-dom'
 import { useBlogPost, useRecentPosts } from '@/hooks/useCategories'
 import { PageBanner } from '@/components/ui/PageBanner'
@@ -30,16 +29,14 @@ export default function BlogDetailPage() {
       <div className="container-main" style={{ padding: '2rem 1.5rem' }}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 280px', gap: '2rem', alignItems: 'flex-start' }}>
 
-          {/* ---- Статья ---- */}
           <article>
-            {/* Главное изображение */}
+            
             {post.image_url && (
               <img src={post.image_url} alt={post.title}
                 style={{ width: '100%', height: '320px', objectFit: 'cover',
                   borderRadius: 'var(--radius-md)', marginBottom: '1.25rem', display: 'block' }} />
             )}
 
-            {/* Мета */}
             <p style={{ fontSize: '0.78rem', color: 'var(--color-primary)', fontWeight: 600, marginBottom: '0.5rem' }}>
               By {post.author}
               <span style={{ color: 'var(--color-text-muted)', fontWeight: 400, marginLeft: '8px' }}>
@@ -50,20 +47,17 @@ export default function BlogDetailPage() {
               </span>
             </p>
 
-            {/* Заголовок */}
             <h1 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--color-text)',
               marginBottom: '1rem', lineHeight: 1.4 }}>
               {post.title}
             </h1>
 
-            {/* Первый параграф (excerpt) */}
             {post.excerpt && (
               <p style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)', lineHeight: 1.8, marginBottom: '1rem' }}>
                 {post.excerpt}
               </p>
             )}
 
-            {/* Двойной блок изображений (как в макете) */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
               <div>
                 <img src="/assets/images/blog-image2.png" alt=""
@@ -85,20 +79,16 @@ export default function BlogDetailPage() {
               </div>
             </div>
 
-            {/* Основной контент */}
             <div style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)', lineHeight: 1.8, marginBottom: '1.5rem' }}>
               {post.content}
             </div>
 
-            {/* Автор */}
             <p style={{ color: 'var(--color-primary)', fontWeight: 700, marginBottom: '1.5rem', fontSize: '0.9rem' }}>
               {post.author}
             </p>
 
-            {/* Разделитель */}
             <hr style={{ border: 'none', borderTop: '1px solid var(--color-border)', marginBottom: '1.5rem' }} />
 
-            {/* Тэги + соцсети */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
               <div style={{ display: 'flex', gap: '6px' }}>
                 {POPULAR_TAGS.map((tag) => (
@@ -119,7 +109,6 @@ export default function BlogDetailPage() {
               </div>
             </div>
 
-            {/* Пагинация предыдущий/следующий */}
             <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginTop: '2rem' }}>
               <Link to="/blog" className="btn-outline" style={{ padding: '0.4rem 1rem', fontSize: '0.82rem' }}>
                 ← Previous
@@ -141,7 +130,6 @@ export default function BlogDetailPage() {
             </div>
           </article>
 
-          {/* ---- САЙДБАР (такой же как в BlogPage) ---- */}
           <aside style={{ position: 'sticky', top: '1.5rem' }}>
             <div style={{ marginBottom: '1.5rem' }}>
               <div style={{ display: 'flex', border: '1px solid var(--color-border)',

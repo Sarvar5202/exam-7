@@ -25,7 +25,6 @@ export default function FaqPage() {
     <div>
       <PageBanner title="FAQ" breadcrumbs={[{ label: "FAQ" }]} />
 
-      {/* About section */}
       <section style={{ padding: '3rem 0', borderBottom: '1px solid var(--color-border)' }}>
         <div className="container-main" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3rem', alignItems: 'center' }}>
           <div>
@@ -81,7 +80,6 @@ export default function FaqPage() {
         </div>
       </section>
 
-      {/* FAQ accordion */}
       <section style={{ padding: '3rem 0' }}>
         <div className="container-main" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3rem', alignItems: 'flex-start' }}>
           <div style={{ position: 'sticky', top: '6rem' }}>

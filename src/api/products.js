@@ -71,4 +71,3 @@ export async function fetchBestSells(limit = 4) {
   return response.data
 }
 
-

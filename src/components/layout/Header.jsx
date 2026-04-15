@@ -32,7 +32,7 @@ export function Header() {
 
   return (
     <header style={{ background: 'var(--color-header-bg)', boxShadow: '0 2px 8px rgba(0,0,0,0.08)', position: 'sticky', top: 0, zIndex: 200 }}>
-      {/* Top bar */}
+      
       <div style={{ background: '#f8f8f8', color: '#7a7a7a', padding: '0.4rem 0', fontSize: '0.8rem', borderBottom: '1px solid var(--color-border)' }}>
         <div className="container-main" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <a href="tel:+12345677890" style={{ display: 'flex', alignItems: 'center', gap: '6px',
@@ -43,11 +43,9 @@ export function Header() {
         </div>
       </div>
 
-      {/* Main header */}
       <div className="container-main" style={{ display: 'flex', alignItems: 'center', gap: '1.5rem',
         padding: '0.75rem 1.5rem', flexWrap: 'wrap' }}>
 
-        {/* Logo */}
         <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none', flexShrink: 0 }}>
           <img src="/assets/icons/logo-icon.svg" alt="Foodzy" width={40} height={40} />
           <div>
@@ -58,7 +56,6 @@ export function Header() {
           </div>
         </Link>
 
-        {/* Search */}
         <form onSubmit={handleSearch} style={{ flex: 1, display: 'flex', minWidth: '240px',
           border: '1.5px solid var(--color-border)', borderRadius: 'var(--radius-sm)', overflow: 'hidden' }}>
           <input type="text" placeholder="Search for items..." value={search}
@@ -104,7 +101,6 @@ export function Header() {
           </button>
         </form>
 
-        {/* Right icons */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexShrink: 0 }}>
           <button style={{ display: 'flex', alignItems: 'center', gap: '5px', background: 'none',
             border: 'none', cursor: 'pointer', fontSize: '0.82rem', color: 'var(--color-text)' }}>
@@ -134,7 +130,6 @@ export function Header() {
         </div>
       </div>
 
-      {/* Navigation */}
       <nav style={{ borderTop: '1px solid var(--color-border)' }}>
         <div className="container-main" style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', padding: '0 1.5rem' }}>
           {NAV_ITEMS.map((item) => (

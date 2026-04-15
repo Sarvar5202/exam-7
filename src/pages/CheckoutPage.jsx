@@ -1,6 +1,5 @@
-// =====================================================
-// CHECKOUT PAGE — страница оформления заказа
-// =====================================================
+
+
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useCartStore } from '@/store/cartStore'
@@ -51,7 +50,7 @@ export default function CheckoutPage() {
 
   function handlePlaceOrder(e) {
     e.preventDefault()
-    // TODO: отправить заказ в Supabase
+    
     clearCart()
     navigate('/')
     alert('Заказ успешно оформлен! Спасибо за покупку.')
@@ -81,10 +80,8 @@ export default function CheckoutPage() {
         <form onSubmit={handlePlaceOrder}>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.4fr', gap: '1.5rem', alignItems: 'flex-start' }}>
 
-            {/* ============ ЛЕВАЯ КОЛОНКА ============ */}
             <div>
 
-              {/* Summary */}
               <div style={sectionStyle}>
                 <h3 style={{ fontWeight: 700, fontSize: '1rem', marginBottom: '1rem' }}>Summary</h3>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.875rem', marginBottom: '4px' }}>
@@ -101,7 +98,6 @@ export default function CheckoutPage() {
                   <span style={{ color: 'var(--color-primary)' }}>{formatPrice(totalAmount)}</span>
                 </div>
 
-                {/* Товары в итоге */}
                 <div style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   {items.map(({ product, quantity }) => (
                     <div key={product.id} style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
@@ -127,7 +123,6 @@ export default function CheckoutPage() {
                 </div>
               </div>
 
-              {/* Delivery Method */}
               <div style={sectionStyle}>
                 <h3 style={{ fontWeight: 700, fontSize: '1rem', marginBottom: '0.5rem' }}>Delivery Method</h3>
                 <p style={{ fontSize: '0.82rem', color: 'var(--color-text-muted)', marginBottom: '0.75rem' }}>
@@ -145,7 +140,6 @@ export default function CheckoutPage() {
                   </label>
                 ))}
 
-                {/* Комментарий к заказу */}
                 <div style={{ marginTop: '0.75rem' }}>
                   <label style={labelStyle}>Add Comments About Your Order</label>
                   <textarea
@@ -158,7 +152,6 @@ export default function CheckoutPage() {
                 </div>
               </div>
 
-              {/* Payment Method */}
               <div style={sectionStyle}>
                 <h3 style={{ fontWeight: 700, fontSize: '1rem', marginBottom: '0.5rem' }}>Payment Method</h3>
                 <p style={{ fontSize: '0.82rem', color: 'var(--color-text-muted)', marginBottom: '0.75rem' }}>
@@ -175,17 +168,14 @@ export default function CheckoutPage() {
                   </label>
                 ))}
 
-                {/* Иконки платёжных систем */}
                 <div style={{ marginTop: '0.75rem' }}>
                   <img src="/assets/icons/payment.png.svg" alt="Способы оплаты" style={{ maxWidth: '200px' }} />
                 </div>
               </div>
             </div>
 
-            {/* ============ ПРАВАЯ КОЛОНКА ============ */}
             <div>
 
-              {/* New Customer */}
               <div style={sectionStyle}>
                 <h3 style={{ fontWeight: 700, fontSize: '1rem', marginBottom: '0.25rem' }}>New Customer</h3>
                 <p style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)', marginBottom: '0.75rem' }}>
@@ -210,7 +200,6 @@ export default function CheckoutPage() {
                 </button>
               </div>
 
-              {/* Returning Customer */}
               <div style={sectionStyle}>
                 <h3 style={{ fontWeight: 700, fontSize: '1rem', marginBottom: '1rem' }}>Returning Customer</h3>
                 <div style={{ marginBottom: '0.75rem' }}>
@@ -234,7 +223,6 @@ export default function CheckoutPage() {
                 </div>
               </div>
 
-              {/* Billing Details */}
               <div style={sectionStyle}>
                 <h3 style={{ fontWeight: 700, fontSize: '1rem', marginBottom: '0.25rem' }}>Billing Details</h3>
                 <p style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)', marginBottom: '0.75rem' }}>
@@ -252,15 +240,14 @@ export default function CheckoutPage() {
                   ))}
                 </div>
 
-                {/* Поля формы */}
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
-                  {/* First Name */}
+                  
                   <div>
                     <label style={labelStyle}>First Name *</label>
                     <input required style={inputStyle} placeholder="Enter your first name"
                       value={form.first_name} onChange={(e) => updateForm('first_name', e.target.value)} />
                   </div>
-                  {/* Last Name */}
+                  
                   <div>
                     <label style={labelStyle}>Last Name *</label>
                     <input required style={inputStyle} placeholder="Enter your last name"
@@ -268,7 +255,6 @@ export default function CheckoutPage() {
                   </div>
                 </div>
 
-                {/* Address */}
                 <div style={{ marginTop: '0.75rem' }}>
                   <label style={labelStyle}>Address</label>
                   <input style={inputStyle} placeholder="Address Line 1"
@@ -312,7 +298,6 @@ export default function CheckoutPage() {
                 </div>
               </div>
 
-              {/* Place Order button */}
               <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                 <button type="submit" className="btn-primary"
                   style={{ padding: '0.75rem 2.5rem', fontSize: '1rem', fontWeight: 700 }}>

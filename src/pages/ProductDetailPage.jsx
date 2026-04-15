@@ -1,8 +1,5 @@
-// =====================================================
-// PRODUCT DETAIL PAGE — страница одного товара
-// Галерея / характеристики / размер / добавить в корзину
-// Табы: Description, Information, Review
-// =====================================================
+
+
 import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { useProduct, useFeaturedProducts } from '@/hooks/useProducts'
@@ -14,7 +11,6 @@ import { Rating } from '@/components/ui/Rating'
 import { PageBanner } from '@/components/ui/PageBanner'
 import { PageLoader, ErrorMessage } from '@/components/ui/Spinner'
 import { formatPrice } from '@/utils/searchParams'
-
 
 const SIZE_OPTIONS = ['10kg', '30kg', '100kg', '200kg']
 
@@ -52,13 +48,10 @@ export default function ProductDetailPage() {
 
       <div className="container-main" style={{ padding: '2rem 1.5rem', display: 'flex', gap: '2rem', alignItems: 'flex-start' }}>
 
-        {/* ---- Сайдбар ---- */}
         <ProductFilters />
 
-        {/* ---- Основной контент ---- */}
         <div style={{ flex: 1, minWidth: 0 }}>
 
-          {/* Блок товара */}
           <div style={{
             display: 'grid', gridTemplateColumns: '1fr 1fr',
             gap: '2.5rem', marginBottom: '2.5rem',
@@ -66,9 +59,8 @@ export default function ProductDetailPage() {
             borderRadius: 'var(--radius-md)', background: '#fff',
           }}>
 
-            {/* ---- ГАЛЕРЕЯ ---- */}
             <div>
-              {/* Главное изображение */}
+              
               <div style={{
                 border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)',
                 overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -82,7 +74,6 @@ export default function ProductDetailPage() {
                 />
               </div>
 
-              {/* Миниатюры */}
               <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                 {images.map((img, i) => (
                   <button key={i} onClick={() => setActiveImg(i)}
@@ -98,7 +89,6 @@ export default function ProductDetailPage() {
               </div>
             </div>
 
-            {/* ---- ИНФОРМАЦИЯ ---- */}
             <div>
               <h1 style={{ fontSize: '1.4rem', fontWeight: 800, marginBottom: '0.5rem', lineHeight: 1.3 }}>
                 {product.name}
@@ -112,7 +102,6 @@ export default function ProductDetailPage() {
 
               <Rating value={product.rating} count={product.reviews_count} size="md" />
 
-              {/* Характеристики */}
               <div style={{ margin: '1rem 0', display: 'flex', flexDirection: 'column', gap: '5px' }}>
                 {[
                   { label: 'Brand',      value: product.brand },
@@ -129,7 +118,6 @@ export default function ProductDetailPage() {
                 ))}
               </div>
 
-              {/* Цена */}
               <div style={{ display: 'flex', gap: '10px', alignItems: 'center', margin: '1rem 0' }}>
                 <span style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--color-primary)' }}>
                   {formatPrice(product.price)}
@@ -141,7 +129,6 @@ export default function ProductDetailPage() {
                 )}
               </div>
 
-              {/* Размер / вес */}
               <div style={{ marginBottom: '1rem' }}>
                 <p style={{ fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>
                   Size/Weight:
@@ -163,9 +150,8 @@ export default function ProductDetailPage() {
                 </div>
               </div>
 
-              {/* Количество + Добавить в корзину */}
               <div style={{ display: 'flex', gap: '12px', alignItems: 'center', marginBottom: '1rem' }}>
-                {/* Счётчик */}
+                
                 <div style={{
                   display: 'flex', alignItems: 'center',
                   border: '1px solid var(--color-border)', borderRadius: 'var(--radius-sm)', overflow: 'hidden',
@@ -193,7 +179,6 @@ export default function ProductDetailPage() {
                   Add To Cart
                 </button>
 
-                {/* Вишлист */}
                 <button onClick={() => toggleWishlist(product.id)}
                   title={inWishlist ? 'Убрать из вишлиста' : 'В вишлист'}
                   style={{
@@ -210,7 +195,6 @@ export default function ProductDetailPage() {
                   </svg>
                 </button>
 
-                {/* Сравнение */}
                 <button style={{
                   width: '38px', height: '38px', borderRadius: 'var(--radius-sm)',
                   border: '1.5px solid var(--color-border)', background: '#fff',
@@ -225,9 +209,8 @@ export default function ProductDetailPage() {
             </div>
           </div>
 
-          {/* ---- ТАБЫ ---- */}
           <div style={{ marginBottom: '2.5rem', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)' }}>
-            {/* Таб-заголовки */}
+            
             <div style={{ display: 'flex', borderBottom: '1px solid var(--color-border)' }}>
               {(['Description', 'Information', 'Review']).map((tab) => (
                 <button key={tab} onClick={() => setActiveTab(tab)}
@@ -243,7 +226,6 @@ export default function ProductDetailPage() {
               ))}
             </div>
 
-            {/* Таб-контент */}
             <div style={{ padding: '1.5rem', fontSize: '0.875rem', color: 'var(--color-text-muted)', lineHeight: 1.8 }}>
               {activeTab === 'Description' && (
                 <div>
@@ -282,7 +264,6 @@ export default function ProductDetailPage() {
             </div>
           </div>
 
-          {/* ---- ПОХОЖИЕ ТОВАРЫ ---- */}
           <div>
             <h2 className="section-title" style={{ marginBottom: '1.25rem' }}>Related Products</h2>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1.25rem' }}>
