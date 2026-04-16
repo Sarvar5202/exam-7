@@ -13,8 +13,7 @@ export default function CartPage() {
 
   return (
     <div>
-      <PageBanner title="Cart" breadcrumbs={[{ label: "Cart" }]} />
-
+      <PageBanner title="Cart" breadcrumbs={[{ label: 'Cart' }]} />
       <div className="container-main" style={{ padding: '2rem 1.5rem' }}>
         {items.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '4rem 2rem' }}>
@@ -26,13 +25,11 @@ export default function CartPage() {
         ) : (
           <>
             <div style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse',
-                border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', overflow: 'hidden' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', overflow: 'hidden' }}>
                 <thead>
                   <tr style={{ background: 'var(--color-bg-soft)', borderBottom: '1px solid var(--color-border)' }}>
                     {['Product', 'Price', 'Quantity', 'Subtotal', ''].map((h) => (
-                      <th key={h} style={{ padding: '0.75rem 1rem', textAlign: 'left',
-                        fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-text-muted)' }}>{h}</th>
+                      <th key={h} style={{ padding: '0.75rem 1rem', textAlign: 'left', fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-text-muted)' }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -42,9 +39,12 @@ export default function CartPage() {
               </table>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '2rem', flexWrap: 'wrap' }}>
-              <div style={{ border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)',
-                padding: '1.5rem', minWidth: '280px', background: 'var(--color-card-bg)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
+              <Link to="/shop" className="btn-outline">
+                ← Continue Shopping
+              </Link>
+
+              <div style={{ border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', padding: '1.5rem', minWidth: '280px', background: '#fff' }}>
                 <h3 style={{ fontWeight: 700, fontSize: '1rem', marginBottom: '1rem' }}>Cart Totals</h3>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.75rem', fontSize: '0.875rem' }}>
                   <span style={{ color: 'var(--color-text-muted)' }}>Subtotal</span>
@@ -54,8 +54,7 @@ export default function CartPage() {
                   <span style={{ color: 'var(--color-text-muted)' }}>Shipping</span>
                   <span style={{ color: 'var(--color-secondary)', fontWeight: 600 }}>Free</span>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: '0.75rem',
-                  borderTop: '1px solid var(--color-border)', fontWeight: 700, fontSize: '1rem', marginBottom: '1rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: '0.75rem', borderTop: '1px solid var(--color-border)', fontWeight: 700, fontSize: '1rem', marginBottom: '1rem' }}>
                   <span>Total</span>
                   <span className="price-current">{formatPrice(total)}</span>
                 </div>
@@ -69,7 +68,10 @@ export default function CartPage() {
 
         {popular.length > 0 && (
           <section style={{ marginTop: '3rem' }}>
-            <h2 className="section-title" style={{ marginBottom: '1.5rem' }}>Popular Products</h2>
+            <h2 className="section-title" style={{ marginBottom: '1.5rem', textAlign: 'center' }}>Popular Products</h2>
+            <p style={{ textAlign: 'center', color: 'var(--color-text-muted)', marginBottom: '1.5rem', fontSize: '0.875rem' }}>
+              Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna accumsan locus vel facilisis.
+            </p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '1.25rem' }}>
               {popular.map((p) => <ProductCard key={p.id} product={p} />)}
             </div>
